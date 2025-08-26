@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ course.title }}</title>
+</head>
+<body>
+    <h1>{{ course.title }}</h1>
+    <p>{{ course.description }}</p>
+
+    <h2>Lessons</h2>
+    <ul>
+        {% for lesson in lessons %}
+            <li>{{ lesson.title }} - {{ lesson.content }}</li>
+        {% empty %}
+            <li>No lessons yet.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Teachers</h2>
+    <ul>
+        {% for teacher in teachers %}
+            <li>{{ teacher.name }}</li>
+        {% empty %}
+            <li>No teachers yet.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'course_list' %}">Back to Courses</a>
+</body>
+</html>
